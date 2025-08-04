@@ -1,0 +1,39 @@
+LIBRARY ieee ;
+USE ieee.std_logic_1164.all;
+USE ieee.std_logic_unsigned.all ;
+
+ENTITY ASU IS
+PORT ( Cin : IN STD_LOGIC ;
+      X, Y : IN STD_LOGIC_VECTOR(3 DOWNTO 0) ;
+         S : OUT STD_LOGIC_VECTOR(3 DOWNTO 0) ;
+ Cout, neg : OUT STD_LOGIC ) ;
+END ASU ;
+
+ARCHITECTURE Behavior OF ASU IS
+SIGNAL Sum : STD_LOGIC_VECTOR(4 DOWNTO 0) ;
+BEGIN
+ PROCESS(Cin, X, Y)
+ Begin
+ if (Cin = '1') then
+ SUM <= ('0' & X)-('0' & Y);
+ IF (Y > X) then
+ neg <= '1';
+ else
+ neg <= '0';
+ end if;
+ 
+ else
+ if(Cin = '0') then
+ SUM <= ('0' & X) +('0' & Y) + Cin;
+ neg <= '0';
+ 
+ end if;
+ end if;
+ 
+ S <= SUM(3 DOWNTO 0);
+ Cout <= SUM(4);
+ 
+END PROCESS;
+END Behavior ;
+
+
